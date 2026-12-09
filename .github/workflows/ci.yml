@@ -120,7 +120,7 @@ jobs:
           path: target/nextest/ci/junit.xml
       - name: Upload test results to Mergify CI Insights
         if: ${{ !cancelled() && env.MERGIFY_TOKEN_AVAILABLE == 'true' && hashFiles('target/nextest/ci/junit.xml') != '' }}
-        uses: mergifyio/gha-mergify-ci@2b8ec4bcd7ef231030755a0283008321e878fa4b # v33
+        uses: mergifyio/gha-mergify-ci@9ecacaa15f192c2ff89b105e4caeaf48f459858d # v38
         with:
           token: ${{ secrets.MERGIFY_TOKEN }}
           report_path: target/nextest/ci/junit.xml
