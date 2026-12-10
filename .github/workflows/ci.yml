@@ -118,6 +118,17 @@ jobs:
         with:
           name: junit-${{ matrix.platform }}
           path: target/nextest/ci/junit.xml
+      - name: Make unzip available for Mergify on Windows
+        if: >-
+          ${{ !cancelled() && runner.os == 'Windows' &&
+          env.MERGIFY_TOKEN_AVAILABLE == 'true' &&
+          hashFiles('target/nextest/ci/junit.xml') != '' }}
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --version=6.0.0.20250209 --yes --no-progress
+          fi
+          command -v unzip
       - name: Upload test results to Mergify CI Insights
         if: ${{ !cancelled() && env.MERGIFY_TOKEN_AVAILABLE == 'true' && hashFiles('target/nextest/ci/junit.xml') != '' }}
         uses: mergifyio/gha-mergify-ci@cbe22ea57239f90995ffb879bfc7ff2561454f68 # v39
