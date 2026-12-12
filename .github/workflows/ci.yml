@@ -131,7 +131,7 @@ jobs:
           command -v unzip
       - name: Upload test results to Mergify CI Insights
         if: ${{ !cancelled() && env.MERGIFY_TOKEN_AVAILABLE == 'true' && hashFiles('target/nextest/ci/junit.xml') != '' }}
-        uses: mergifyio/gha-mergify-ci@cbe22ea57239f90995ffb879bfc7ff2561454f68 # v39
+        uses: mergifyio/gha-mergify-ci@00ca39c149ba92c4aa966677432a05bfbf643757 # v41
         with:
           token: ${{ secrets.MERGIFY_TOKEN }}
           report_path: target/nextest/ci/junit.xml
