@@ -162,8 +162,11 @@ async fn run(cli: Cli) -> Result<(), Error> {
     )
     .with_request_headers(&headers)?
     .with_file_reads(cli.allow_file_reads || config.allow_file_reads);
-    let service = server.serve(rmcp::transport::stdio()).await?;
-    service.waiting().await?;
+    server
+        .serve(rmcp::transport::stdio())
+        .await?
+        .waiting()
+        .await?;
     Ok(())
 }
 
