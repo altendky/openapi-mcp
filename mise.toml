@@ -12,7 +12,7 @@ cargo-binstall = "1.31.0"
 # cargo-deny stopped publishing Intel macOS binaries after 0.20.2. Use
 # cargo-binstall where a binary is available and build from source otherwise.
 "cargo:cargo-deny" = { version = "0.22.3", locked = true }
-"cargo:lychee" = "0.24.2"
+"cargo:lychee" = "0.25.0"
 "cargo:mdbook" = "0.5.4"
 
 [tasks.check]

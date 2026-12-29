@@ -105,9 +105,9 @@ specifiers = ["0.22.3"]
 locked = "true"
 
 [[tools."cargo:lychee"]]
-version = "0.24.2"
+version = "0.25.0"
 backend = "cargo:lychee"
-specifiers = ["0.24.2"]
+specifiers = ["0.25.0"]
 
 [[tools."cargo:mdbook"]]
 version = "0.5.4"
